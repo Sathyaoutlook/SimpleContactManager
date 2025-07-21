@@ -1,0 +1,22 @@
+{% extends "base_contact.html" %}
+
+{% block title %}Contact Details{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm text-center">
+    <div class="card-body">
+        <h2 class="card-title mb-4">Contact Details</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-start">
+                <p class="lead mb-2"><strong><i class="fas fa-user me-2 text-primary"></i>Name:</strong> {{ contact.name }}</p>
+                <p class="mb-2"><strong><i class="fas fa-envelope me-2 text-primary"></i>Email:</strong> {{ contact.email }}</p>
+                <p class="mb-2"><strong><i class="fas fa-phone me-2 text-primary"></i>Phone:</strong> {{ contact.phone or 'N/A' }}</p>
+                <p class="mb-2"><strong><i class="fas fa-map-marker-alt me-2 text-primary"></i>Address:</strong> {% if contact.address %}{{ contact.address }}, {{ contact.city }}{% else %}N/A{% endif %}</p>
+                <p class="mb-4"><strong><i class="fas fa-sticky-note me-2 text-primary"></i>Notes:</strong> {% if contact.notes %}{{ contact.notes }}{% else %}<em>No notes.</em>{% endif %}</p>
+            </div>
+        </div>
+        <hr class="my-4">
+        <a href="{{ url_for('contact_list') }}" class="btn btn-secondary btn-lg"><i class="fas fa-arrow-left me-2"></i>Back to All Contacts</a>
+    </div>
+</div>
+{% endblock %}
